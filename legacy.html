@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Escape Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--navy:#150f11;--card:#141112;--line:#2e2326;--tx:#f6f2ef;--mut:#aa9ea1;--ac:#ff2d3d;--warn:#ffb020;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(900px 500px at 85% -5%,rgba(255,45,61,.16),transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:6px;padding:12px 20px;background:rgba(10,10,10,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:900 28px/1 Fraunces,serif;letter-spacing:-.03em;margin-right:auto;display:flex;align-items:center;gap:10px}.logo i{width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 16px var(--ac)}
+nav button{background:none;border:0;padding:10px 14px;border-radius:10px;color:var(--mut);min-height:44px}nav button.on{color:var(--tx);background:var(--navy);box-shadow:inset 0 -2px var(--ac)}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 80px}
+.hero{padding:36px 0 24px}.hero h1{font-size:clamp(40px,8vw,84px);font-weight:900;max-width:11em;letter-spacing:-.03em;text-shadow:0 0 60px rgba(255,45,61,.3)}.hero p{color:var(--mut);max-width:34em;font-size:18px}
+.panel{background:var(--navy);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:20px}
+.panel h3,.sec{font:500 15px 'DM Sans';color:var(--mut);margin-bottom:8px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;min-height:40px}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;max-width:100%}input[type=number]{width:120px}
+.cta{background:var(--ac);color:#fff;box-shadow:0 0 28px rgba(255,45,61,.35);font-weight:700;border:0;border-radius:14px;padding:16px 28px;font-size:17px;letter-spacing:.02em;min-height:52px}.cta:hover{filter:brightness(1.08)}
+.ghost{background:none;border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px}.ghost:hover{border-color:var(--ac)}.danger{color:#ff8a8a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cover{height:150px;position:relative;background:linear-gradient(150deg,hsl(calc(348 + var(--h)/25) 80% 34%),#0a0a0a 88%)}
+.cover::before{content:"";position:absolute;right:18%;top:22%;width:46px;height:46px;border-radius:50%;background:radial-gradient(#ffd6d0,#ff2d3d77 70%,transparent 72%)}
+.cover::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.45)),repeating-linear-gradient(100deg,transparent 0 24px,rgba(255,255,255,.07) 24px 26px)}
+.cover.big{height:200px;border-radius:14px}
+.cover span{position:absolute;left:14px;bottom:10px;z-index:1;font:700 22px Fraunces,serif}
+.cb{padding:16px;display:grid;gap:10px;flex:1}.mut{color:var(--mut);font-size:14px}.tag{font-size:12px;border-radius:6px;padding:3px 8px;background:var(--navy);border:1px solid var(--line)}.tag.ok{border-color:var(--ac);color:var(--ac)}.tag.w{border-color:var(--warn);color:var(--warn)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.82);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:24px 12px}
+.md{background:var(--bg);border:1px solid var(--line);border-radius:20px;max-width:760px;width:100%;padding:20px;display:grid;gap:18px}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right}td input{width:100px;text-align:right}
+.tl{border-left:2px solid var(--line);padding-left:16px;display:grid;gap:12px}.tl div{position:relative}.tl div::before{content:"";position:absolute;left:-23px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.sum div{background:var(--navy);border-radius:12px;padding:12px}.sum b{display:block;font:700 22px Fraunces,serif}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mut);margin-top:18px}.empty h3{color:var(--tx);margin-bottom:8px}
+.sk{height:300px;border-radius:18px;background:linear-gradient(90deg,var(--card),#2a1a1d,var(--card));background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
+.photo{aspect-ratio:4/3;object-fit:cover;width:100%;display:block;background:var(--navy)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ac);color:#fff;padding:12px 20px;border-radius:12px;z-index:40;font-weight:700}
+.lbl{display:grid;gap:4px;font-size:14px;color:var(--mut)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+@media(max-width:640px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);border-bottom:0;justify-content:space-around}.logo{display:none}nav button{padding:8px 10px;font-size:14px}main{padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+</style></head><body><div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),LS={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MO={adv:'Adventure',peace:'Peace & relaxation',beach:'Beach escape',nature:'Nature & greenery',rom:'Romantic getaway',friends:'Friends’ outing',food:'Food exploration',photo:'Photography',sun:'Sunrise or sunset',road:'Road trip',hidden:'Hidden gems',spirit:'Spiritual & cultural'};
+const TR={bike:'My bike',car:'My car',bus:'Public transport',rent:'Rental vehicle',cab:'Cab or taxi'},SP={bike:38,car:42,bus:30,rent:42,cab:42};
+const ALL=['bike','car','bus','rent','cab'];
+const D=[
+{id:'mah',n:'Mahabalipuram',km:55,h:200,mo:['spirit','photo','friends','sun'],io:'Outdoor',food:350,fee:40,act:0,park:50,tr:ALL,best:'Late afternoon light on the Shore Temple',desc:'Rock-cut temples, a quiet shoreline and seafood shacks.',acts:['Shore Temple','Five Rathas','Beach walk'],stops:[['Coffee stop on ECR',40],['Shore Temple and Five Rathas',100],['Seafood lunch',60],['Beach walk at sunset',60]]},
+{id:'mut',n:'Muttukadu',km:36,h:190,mo:['peace','friends','adv','sun'],io:'Outdoor',food:250,fee:0,act:350,park:40,tr:ALL,best:'Weekday mornings are calm',desc:'Backwater boating and watersports right off ECR.',acts:['Boating','Kayaking','Sunset by the shore'],stops:[['Tea stop',30],['Boating on the backwaters',60],['Lunch',60],['Sunset at the shore',45]]},
+{id:'cov',n:'Covelong (Kovalam)',km:40,h:215,mo:['beach','adv','sun','peace'],io:'Outdoor',food:250,fee:0,act:400,park:40,tr:ALL,best:'Sunrise surf sessions',desc:'A laid-back surf beach with cafés and fishing boats.',acts:['Surf lesson','Beach cafés','Sunrise walk'],stops:[['Sunrise coffee',30],['Beach time and surf lesson',90],['Brunch',50]]},
+{id:'pul',n:'Pulicat Lake',km:60,h:150,mo:['nature','photo','peace','hidden','sun'],io:'Outdoor',food:250,fee:0,act:400,park:30,tr:['bike','car','rent','cab'],best:'Early morning for birds',desc:'A vast lagoon with flamingos, fishing villages and open skies.',acts:['Lagoon boat ride','Bird watching','Photography'],stops:[['Breakfast on the way',40],['Boat ride through the lagoon',90],['Bird watching',60],['Lunch',50]]},
+{id:'kan',n:'Kanchipuram',km:75,h:35,mo:['spirit','food','friends'],io:'Indoor and outdoor',food:300,fee:50,act:0,park:50,tr:ALL,best:'Temples open early, go before noon',desc:'Temple town famous for silk weaving and old stone gopurams.',acts:['Kamakshi Amman Temple','Silk-weaving lane','Local meals'],stops:[['Breakfast',40],['Kamakshi Amman Temple',60],['Ekambareswarar Temple',60],['Silk-weaving lane',45],['Lunch',60]]},
+{id:'mar',n:'Marakkanam Salt Pans',km:110,h:55,mo:['photo','hidden','sun','road'],io:'Outdoor',food:250,fee:0,act:0,park:0,tr:['bike','car','rent','cab'],best:'Golden hour on the salt flats',desc:'Mirror-like salt pans and empty coastal road for a slow drive.',acts:['Salt pan photography','Coastal drive','Sunset'],stops:[['Tea',30],['Salt pan photography',90],['Lunch',60],['Sunset at the coast',45]]},
+{id:'pon',n:'Pondicherry',km:150,h:350,mo:['beach','rom','food','friends','road','sun'],io:'Indoor and outdoor',food:600,fee:0,act:200,park:60,tr:ALL,best:'Evenings on the promenade',desc:'French Quarter streets, seafront cafés and a relaxed pace.',acts:['White Town walk','Café hopping','Promenade'],stops:[['Breakfast stop',45],['White Town walk',90],['Café lunch',70],['Promenade beach',60],['Sunset coffee',45]]},
+{id:'tir',n:'Tiruvannamalai',km:190,h:30,mo:['spirit','peace','sun'],io:'Outdoor',food:300,fee:0,act:0,park:50,tr:ALL,best:'Dawn at the temple and hill',desc:'Arunachala hill and its great temple, a calm pilgrimage town.',acts:['Arunachaleswarar Temple','Hill walk','Ashram visits'],stops:[['Breakfast',45],['Arunachaleswarar Temple',90],['Lunch',60],['Hill walk',90],['Tea',30]]},
+{id:'yel',n:'Yelagiri',km:230,h:140,mo:['nature','adv','peace','rom','road'],io:'Outdoor',food:450,fee:0,act:200,park:60,tr:ALL,best:'Cool, misty weekends',desc:'A small hill station with a lake, viewpoints and a trek.',acts:['Swami Malai trek','Punganoor Lake','Sunset point'],stops:[['Breakfast on the way',45],['Punganoor Lake',60],['Lunch',60],['Swami Malai trek',150],['Sunset point',45]]}];
+const TM={a:['2–3 hours',3],b:['Half-day',6],c:['Full-day',11],d:['Weekend',36],x:['Custom',0]};
+const BD={u5:['Under ₹500',500],a:['₹500–₹1,000',1000],b:['₹1,000–₹2,000',2000],c:['₹2,000–₹5,000',5000],x:['Custom',0]};
+const P0={name:'',home:'Chennai',start:'Chennai',bud:2000,grp:2,dep:'06:00',mil:{bike:40,car:15,rent:30},fuel:102,tr:'bike'};
+let S={page:'d',prof:{...P0,...LS.g('ee_p',{})},sav:LS.g('ee_s',[]),mems:[],res:null,load:0,modal:null,tab:'up',mq:'',mf:'',ms:''};
+S.q={bk:'b',bud:S.prof.bud,scope:'g',grp:S.prof.grp,tk:'c',tmc:8,mo:[],tr:S.prof.tr,start:S.prof.start,mil:{...S.prof.mil},fuel:S.prof.fuel};
+// ---------- logic ----------
+const R=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const tmin=m=>{m=Math.round(m);const d=Math.floor(m/1440),x=((m%1440)+1440)%1440,h=Math.floor(x/60);return `${(h%12)||12}:${String(x%60).padStart(2,'0')} ${h<12?'AM':'PM'}`+(d?` (day ${d+1})`:'')};
+const hm=m=>{m=Math.round(m);return m>=60?`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`:m+'m'};
+const pm=s=>{const[a,b]=(s||'06:00').split(':').map(Number);return a*60+(b||0)};
+const dist=(d)=>d.km*2,outm=(d,q)=>d.km/SP[q.tr]*60;
+const availH=q=>q.tk==='x'?+q.tmc||0:TM[q.tk][1],wk=q=>q.tk==='d';
+const stopsOf=(d,q)=>{const s=d.stops.slice();if(wk(q)){s.push(['Overnight stay',600],['Slow morning and second visit',120])}return s};
+const stayMin=(d,q)=>stopsOf(d,q).reduce((a,s)=>a+s[1],0);
+const needH=(d,q)=>(2*outm(d,q)+stayMin(d,q))/60;
+function costs(d,q,ov={}){const g=Math.max(1,+q.grp||1),dd=dist(d),f=+q.fuel||100;let t;
+ if(q.tr==='bike'||q.tr==='car')t=dd/(+q.mil[q.tr]||30)*f;else if(q.tr==='bus')t=dd*1.4*g;else if(q.tr==='rent')t=900+dd/(+q.mil.rent||30)*f;else t=dd*14;
+ const park=q.tr==='bus'?0:q.tr==='bike'?Math.min(d.park,30):d.park,stay=wk(q)?Math.ceil(g/2)*1400:0;
+ const it=[['tr',q.tr==='bus'?'Bus and train fares (sample)':'Fuel or transport',t],['food','Food and drinks',d.food*g*(wk(q)?2:1)],['fee','Entry tickets',d.fee*g],['act','Activities',d.act*g],['park','Parking',park],['stay','Accommodation',stay]];
+ const sub=it.reduce((a,x)=>a+(ov[x[0]]??x[2]),0);it.push(['misc','Miscellaneous',Math.round(sub*.05/10)*10]);
+ return it.map(x=>({k:x[0],l:x[1],v:Math.round(ov[x[0]]??x[2])}))}
+const total=(d,q,ov)=>costs(d,q,ov).reduce((a,x)=>a+x.v,0);
+const budTotal=q=>q.scope==='p'?q.bud*Math.max(1,q.grp):q.bud;
+function rank(q){const need=availH(q),B=budTotal(q);return D.map(d=>{const c=total(d,q),nh=needH(d,q),mm=q.mo.filter(m=>d.mo.includes(m)),mfit=q.mo.length?mm.length/q.mo.length:.5;
+ const bf=c<=B?1:Math.max(0,1-(c-B)/B*3),tf=nh<=need?1-Math.min(.5,nh/need*.5):0,trf=d.tr.includes(q.tr)?1:0;
+ const why=[];if(c<=B)why.push(['Fits your budget','ok']);else if(bf>0)why.push(['Slightly over budget','w']);if(nh<=need)why.push(['Within your time window','ok']);mm.slice(0,2).forEach(m=>why.push(['Good for: '+MO[m].toLowerCase(),'ok']));
+ return{d,c,nh,mm,why,ok:trf&&tf>0&&bf>0&&(!q.mo.length||mm.length>0),s:mfit*40+bf*30+tf*20+trf*10}}).filter(x=>x.ok).sort((a,b)=>b.s-a.s)}
+function build(p){const d=D.find(x=>x.id===p.did),q=p.q,out=outm(d,q),st=[];let t=pm(p.dep);st.push([t,'Leave '+q.start]);t+=out;st.push([t,'Arrive at '+d.n+' ('+hm(out)+' drive)']);
+ const go=t;stopsOf(d,q).forEach(s=>{st.push([t,s[0]+' · '+hm(s[1])]);t+=s[1]});st.push([t,'Start heading back']);const back=t;t+=out;st.push([t,'Estimated home arrival']);return{d,st,leave:pm(p.dep),back,home:t,go,out}}
+// ---------- storage ----------
+const DB=new Promise(r=>{try{const q=indexedDB.open('ee',1);q.onupgradeneeded=()=>q.result.createObjectStore('m',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+async function idb(mode,fn){const db=await DB;if(!db)throw 0;return new Promise((res,rej)=>{const t=db.transaction('m',mode),r=fn(t.objectStore('m'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej()})}
+let idbOk=true;idb('readonly',s=>s.getAll()).then(a=>{S.mems=a||[];draw()}).catch(()=>{idbOk=false;draw()});
+const saveS=()=>LS.s('ee_s',S.sav);
+function toast(m){const t=$('#toast');t.innerHTML=`<div class="toast" role="status">${m}</div>`;setTimeout(()=>t.innerHTML='',2200)}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- views ----------
+const chips=(o,sel,a)=>Object.entries(o).map(([k,v])=>`<button class="chip ${[].concat(sel).includes(k)?'on':''}" data-a="${a}" data-v="${k}" aria-pressed="${[].concat(sel).includes(k)}">${Array.isArray(v)?v[0]:v}</button>`).join('');
+const cover=(d,big)=>`<div class="cover ${big?'big':''}" style="--h:${d.h}" role="img" aria-label="${esc(d.n)} illustrative cover"><span>${esc(d.n)}</span></div>`;
+function card(x){const d=x.d,q=S.q,b=build({did:d.id,q,dep:S.prof.dep}),sv=S.sav.some(e=>e.did===d.id);
+ return`<article class="card">${cover(d)}<div class="cb"><div class="row">${x.why.map(w=>`<span class="tag ${w[1]}">${esc(w[0])}</span>`).join('')}</div><p style="margin:0">${esc(d.desc)}</p>
+ <div class="kv"><span class="mut">Distance · one way</span><span>${d.km} km · ${hm(b.out)}</span></div><div class="kv"><span class="mut">Round trip</span><span>${hm(b.out*2)} driving</span></div>
+ <div class="kv"><span class="mut">Estimated total</span><b>${R(x.c)} <span class="mut">(${R(x.c/Math.max(1,q.grp))} pp)</span></b></div><div class="kv"><span class="mut">Home by (leaving ${tmin(pm(S.prof.dep))})</span><span>${tmin(b.home)}</span></div>
+ <div class="mut">${esc(d.acts.join(', '))} · ${d.io}<br>Best: ${esc(d.best)}<br>Works by: ${d.tr.map(t=>TR[t]).join(', ')}</div>
+ <div class="row" style="margin-top:auto"><button class="ghost" data-a="open" data-v="${d.id}">View details</button><button class="ghost" data-a="save" data-v="${d.id}">${sv?'Saved ✓':'Save'}</button></div></div></article>`}
+function discover(){const q=S.q,own=q.tr==='bike'||q.tr==='car'||q.tr==='rent';
+ let out='';if(S.load)out=`<div class="grid">${'<div class="sk"></div>'.repeat(3)}</div>`;else if(S.res){out=S.res.length?`<h2 id="res" style="margin-top:36px;font-size:32px">${S.res.length} escapes that fit</h2><p class="mut">Ranked by budget, time, mood and transport. All costs and times are demo estimates, not live prices or traffic.</p><div class="grid">${S.res.map(card).join('')}</div>`:`<div class="empty" id="res"><h3>Nothing fits that yet</h3><p>Try a larger budget, more time, fewer moods or a different transport mode.</p><button class="ghost" data-a="top">Modify filters</button></div>`}
+ return`<section class="hero"><h1>Your next escape starts here.</h1><p>Tell us your budget, your mood, and how much time you have. We’ll find your way out.</p></section>
+ <div class="panel"><div><span class="sec">Budget</span><div class="row">${chips(BD,q.bk,'bk')}${q.bk==='x'?`<input type="number" min="0" value="${q.bud}" data-i="bud" aria-label="Custom budget in rupees">`:''}
+ <select data-i="scope" aria-label="Budget applies to"><option value="g" ${q.scope==='g'?'selected':''}>for the whole group</option><option value="p" ${q.scope==='p'?'selected':''}>per person</option></select>
+ <label class="mut">Group <input type="number" min="1" max="20" value="${q.grp}" data-i="grp" style="width:80px"></label></div></div>
+ <div><span class="sec">Time available</span><div class="row">${chips(TM,q.tk,'tk')}${q.tk==='x'?`<input type="number" min="1" value="${q.tmc}" data-i="tmc" aria-label="Hours available"> <span class="mut">hours</span>`:''}</div></div>
+ <div><span class="sec">Mood (pick any)</span><div class="row">${chips(MO,q.mo,'mo')}</div></div>
+ <div><span class="sec">Transport</span><div class="row">${chips(TR,q.tr,'tr')}</div>
+ ${own?`<div class="row" style="margin-top:10px"><label class="lbl">Mileage (km/l)<input type="number" min="1" value="${q.mil[q.tr==='rent'?'rent':q.tr]}" data-i="mil"></label><label class="lbl">Fuel price (₹/l)<input type="number" min="1" value="${q.fuel}" data-i="fuel"></label><span class="mut" style="max-width:26em">Fuel cost = round-trip km ÷ mileage × fuel price. Editable assumptions.</span></div>`:'<p class="mut" style="margin:8px 0 0">Fares are illustrative until a real pricing service is connected.</p>'}</div>
+ <div class="two"><label class="lbl">Starting area<input list="areas" value="${esc(q.start)}" data-i="start"><datalist id="areas"><option>Chennai</option><option>Adyar</option><option>T. Nagar</option><option>Velachery</option><option>Tambaram</option><option>Anna Nagar</option></datalist></label></div>
+ <div><button class="cta" data-a="find">FIND MY ESCAPE</button></div></div>${out}`}
+function escapes(){const L=S.sav.filter(e=>S.tab==='fav'?e.fav:S.tab==='done'?e.done:!e.done),tabs={up:'Upcoming',done:'Completed',fav:'Favourites'};
+ return`<h1 style="font-size:44px;margin:24px 0">My Escapes</h1><div class="row">${chips(tabs,S.tab,'etab')}</div>${L.length?`<div class="grid">${L.map(e=>{const d=D.find(x=>x.id===e.did),b=build(e);return`<article class="card">${cover(d)}<div class="cb"><div class="kv"><span class="mut">Estimated cost</span><b>${R(total(d,e.q,e.ov))}</b></div><div class="kv"><span class="mut">Duration</span><span>${hm(b.home-b.leave)}</span></div><div class="kv"><span class="mut">Transport</span><span>${TR[e.q.tr]}</span></div><div class="kv"><span class="mut">Planned date</span><span>${e.date||'Not set'}</span></div><div class="kv"><span class="mut">Home by</span><span>${tmin(b.home)}</span></div>
+ <div class="row" style="margin-top:auto"><button class="ghost" data-a="openS" data-v="${e.id}">Open plan</button><button class="ghost" data-a="fav" data-v="${e.id}">${e.fav?'★ Favourite':'☆ Favourite'}</button><button class="ghost" data-a="done" data-v="${e.id}">${e.done?'Mark upcoming':'Mark done'}</button><button class="ghost danger" data-a="rmS" data-v="${e.id}">Remove</button></div></div></article>`}).join('')}</div>`:`<div class="empty"><h3>${S.sav.length?'Nothing in this list':'No escapes saved yet'}</h3><p>Find a destination on Discover and save it here to plan it later.</p><button class="cta" data-a="nav" data-v="d">Go to Discover</button></div>`}`}
+function memories(){const mq=S.mq.toLowerCase(),L=S.mems.filter(m=>(!S.mf||m.dest===S.mf)&&(!S.ms||m.tags.includes(S.ms))&&(!mq||(m.title+' '+m.cap).toLowerCase().includes(mq))).sort((a,b)=>b.date.localeCompare(a.date)),
+ dests=[...new Set(S.mems.map(m=>m.dest).filter(Boolean))],tags=[...new Set(S.mems.flatMap(m=>m.tags))],gr={};L.forEach(m=>(gr[m.date.slice(0,7)+'|'+m.dest]??=[]).push(m));
+ return`<div class="row" style="justify-content:space-between;margin:24px 0"><h1 style="font-size:44px">Memories</h1><button class="cta" data-a="snap">SNAP A MEMORY</button></div>
+ <p class="mut">Plan the escape. Capture the moment. Keep the memory. Photos stay on this device in your browser and are not backed up to any cloud.${idbOk?'':' <b style="color:var(--warn)">Browser storage is unavailable here, so memories will be lost on refresh.</b>'}</p>
+ ${S.mems.length?`<div class="row"><input type="search" placeholder="Search titles and captions" value="${esc(S.mq)}" data-i="mq" aria-label="Search memories"><select data-i="mf" aria-label="Filter by destination"><option value="">All destinations</option>${dests.map(x=>`<option ${S.mf===x?'selected':''}>${esc(x)}</option>`).join('')}</select><select data-i="ms" aria-label="Filter by person"><option value="">Everyone</option>${tags.map(x=>`<option ${S.ms===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`:''}
+ ${L.length?Object.entries(gr).map(([k,a])=>`<h2 style="margin:32px 0 0;font-size:28px">${esc(a[0].dest||'Untitled trip')}</h2><p class="mut" style="margin:4px 0">${new Date(a[0].date+'T00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</p><div class="grid">${a.map(m=>`<article class="card"><button data-a="vm" data-v="${m.id}" style="all:unset;cursor:pointer;display:block" aria-label="Open memory ${esc(m.title)}"><img class="photo" src="${m.img}" alt="${esc(m.title)}"></button><div class="cb"><h3>${esc(m.title)}</h3><span class="mut">${m.date}${m.trip?' · Trip: '+esc(m.trip):''}</span><span>${esc(m.cap.slice(0,90))}</span><div class="row">${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div></article>`).join('')}</div>`).join(''):`<div class="empty"><h3>${S.mems.length?'No memories match':'Your first memory is waiting'}</h3><p>${S.mems.length?'Clear the search or filters.':'Add a photo, a caption and the people who were there.'}</p>${S.mems.length?'':'<button class="cta" data-a="snap">SNAP A MEMORY</button>'}</div>`}`}
+function profile(){const p=S.prof,f=(l,k,t='text')=>`<label class="lbl">${l}<input type="${t}" value="${esc(p[k])}" data-p="${k}"></label>`;
+ return`<h1 style="font-size:44px;margin:24px 0">Profile</h1><div class="panel"><div class="two">${f('Display name','name')}${f('Home city','home')}${f('Default starting area','start')}${f('Default budget (₹)','bud','number')}${f('Typical group size','grp','number')}${f('Default departure time','dep','time')}${f('Fuel price (₹/l)','fuel','number')}<label class="lbl">Preferred transport<select data-p="tr">${Object.entries(TR).map(([k,v])=>`<option value="${k}" ${p.tr===k?'selected':''}>${v}</option>`).join('')}</select></label></div>
+ <p class="mut">Currency is ₹ and distances are in km. Preferences are saved in this browser only. No account is needed.</p><div><button class="ghost danger" data-a="wipe">Delete all saved escapes and memories</button></div></div>`}
+function draw(){const P={d:discover,e:escapes,m:memories,p:profile},N={d:'Discover',e:'My Escapes',m:'Memories',p:'Profile'};
+ $('#app').innerHTML=`<nav aria-label="Main"><div class="logo"><i></i>Escape Engine</div>${Object.entries(N).map(([k,v])=>`<button data-a="nav" data-v="${k}" class="${S.page===k?'on':''}" ${S.page===k?'aria-current="page"':''}>${v}</button>`).join('')}</nav><main>${P[S.page]()}</main>`}
+function modal(h){$('#modal').innerHTML=h?`<div class="ov" data-a="bg" role="dialog" aria-modal="true"><div class="md">${h}</div></div>`:''}
+function planM(){const p=S.plan,d=D.find(x=>x.id===p.did),b=build(p),c=costs(d,p.q,p.ov),T=c.reduce((a,x)=>a+x.v,0),B=budTotal(p.q),g=Math.max(1,p.q.grp),rem=B-T;
+ return`<div class="row" style="justify-content:space-between"><h2>${esc(d.n)}</h2><button class="ghost" data-a="close">Close</button></div>${cover(d,1)}<p style="margin:0">${esc(d.desc)} Best: ${esc(d.best)}.</p>
+ <div class="sum"><div><span class="mut">Leave</span><b>${tmin(b.leave)}</b></div><div><span class="mut">Start heading back</span><b>${tmin(b.back)}</b></div><div><span class="mut">Estimated home arrival</span><b>${tmin(b.home)}</b></div></div>
+ <p class="mut" style="margin:0">Actual arrival times may change with traffic, weather, delays and route conditions.</p>
+ <div class="two"><label class="lbl">Departure time<input type="time" value="${p.dep}" data-pl="dep"></label><label class="lbl">Planned date<input type="date" value="${p.date||''}" data-pl="date"></label><label class="lbl">Group size<input type="number" min="1" value="${p.q.grp}" data-pl="grp"></label><label class="lbl">Transport<select data-pl="tr">${d.tr.map(t=>`<option value="${t}" ${p.q.tr===t?'selected':''}>${TR[t]}</option>`).join('')}</select></label></div>
+ <div><h3 style="margin-bottom:6px">Estimated expenses</h3><table>${c.map(x=>`<tr><td>${x.l}</td><td><input type="number" min="0" value="${x.v}" data-ov="${x.k}" aria-label="${x.l}"></td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${R(T)}</b></td></tr><tr><td>Per person</td><td>${R(T/g)}</td></tr><tr><td>Remaining budget (${R(B)})</td><td style="color:${rem>=0?'#7ee0a0':'var(--warn)'}">${rem>=0?R(rem)+' left':R(-rem)+' over'}</td></tr></table>
+ ${rem<0?`<p class="tag w" style="display:block;margin-top:8px">Ways to cut costs: travel off-peak with a shared vehicle, bring snacks, skip paid activities, or choose a nearer destination.</p>`:''}<p class="mut">Demo estimates. Edit any line to match your own assumptions.</p></div>
+ <div><h3 style="margin-bottom:10px">Itinerary</h3><div class="tl">${b.st.map(s=>`<div><b>${tmin(s[0])}</b> &nbsp;${esc(s[1])}</div>`).join('')}</div>${needH(d,p.q)>availH(p.q)?'<p class="tag w" style="display:block;margin-top:10px">This plan is longer than your selected time window.</p>':''}</div>
+ <p class="mut" style="margin:0">Safety: tell someone your route, carry water and a power bank, avoid riding after dark, and check weather before you leave.</p><button class="cta" data-a="savePlan">Save to My Escapes</button>`}
+function memM(){const f=S.mfm,ed=!!f.edit;return`<div class="row" style="justify-content:space-between"><h2>${ed?'Edit memory':'Snap a memory'}</h2><button class="ghost" data-a="close">Close</button></div>
+ ${f.img?`<img class="photo" src="${f.img}" alt="Selected photo preview" style="border-radius:14px">`:''}${f.err?`<p class="tag w" role="alert" style="display:block">${esc(f.err)}</p>`:''}
+ <div class="row"><label class="ghost" style="cursor:pointer">Upload photo<input type="file" accept="image/*" data-f="file" hidden></label><label class="ghost" style="cursor:pointer">Use camera<input type="file" accept="image/*" capture="environment" data-f="file" hidden></label></div>
+ <div class="two"><label class="lbl">Title<input value="${esc(f.title)}" data-m="title"></label><label class="lbl">Destination<input list="dl" value="${esc(f.dest)}" data-m="dest"><datalist id="dl">${D.map(d=>`<option>${esc(d.n)}`).join('')}</datalist></label><label class="lbl">Trip date<input type="date" value="${f.date}" data-m="date"></label><label class="lbl">Mood of the moment<select data-m="mood"><option value="">Choose</option>${Object.values(MO).map(v=>`<option ${f.mood===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="lbl">Linked saved escape<select data-m="trip"><option value="">None</option>${S.sav.map(e=>{const n=D.find(x=>x.id===e.did).n;return`<option ${f.trip===n?'selected':''}>${n}</option>`}).join('')}</select></label></div>
+ <label class="lbl">Caption<input value="${esc(f.cap)}" data-m="cap"></label>
+ <div><span class="sec">People (press Enter to add)</span><div class="row">${f.tags.map((t,i)=>`<span class="tag">${esc(t)} <button data-a="rt" data-v="${i}" aria-label="Remove ${esc(t)}" style="background:none;border:0">×</button></span>`).join('')}<input id="tg" placeholder="Name or nickname" data-m="tag"></div></div>
+ <button class="cta" data-a="saveMem">Save memory</button>`}
+function viewM(m){return`<div class="row" style="justify-content:space-between"><h2>${esc(m.title)}</h2><button class="ghost" data-a="close">Close</button></div><img class="photo" src="${m.img}" alt="${esc(m.title)}" style="border-radius:14px;aspect-ratio:auto;max-height:60vh;object-fit:contain"><p style="margin:0;font:500 20px Fraunces,serif">${esc(m.cap)}</p><p class="mut" style="margin:0">${esc(m.dest)} · ${m.date}${m.mood?' · '+esc(m.mood):''}${m.trip?' · Trip: '+esc(m.trip):''}</p><div class="row">${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="row"><button class="ghost" data-a="em" data-v="${m.id}">Edit</button><button class="ghost danger" data-a="dm" data-v="${m.id}">Delete</button></div>`}
+const ask=(msg,cb)=>{S.cb=cb;modal(`<h3>${msg}</h3><div class="row"><button class="ghost danger" data-a="yes">Yes, delete</button><button class="ghost" data-a="close">Cancel</button></div>`)};
+// ---------- events ----------
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};i.src=r.result};r.readAsDataURL(file)})}
+const sendP=()=>{S.q.start=S.q.start||'Chennai'};
+const A={
+nav(e,v){S.page=v;draw();scrollTo(0,0)},bk(e,v){S.q.bk=v;if(BD[v][1])S.q.bud=BD[v][1];draw()},tk(e,v){S.q.tk=v;draw()},mo(e,v){const m=S.q.mo,i=m.indexOf(v);i<0?m.push(v):m.splice(i,1);draw()},
+tr(e,v){S.q.tr=v;draw()},top(){scrollTo({top:0,behavior:'smooth'})},
+find(){if(!(budTotal(S.q)>0)||!(S.q.grp>=1)||!(availH(S.q)>0)){toast('Enter a budget, group size and time first');return}S.load=1;S.res=null;draw();setTimeout(()=>{S.res=rank(S.q);S.load=0;draw();$('#res')?.scrollIntoView({behavior:'smooth'})},900)},
+open(e,v){S.plan={did:v,q:JSON.parse(JSON.stringify(S.q)),dep:S.prof.dep,date:'',ov:{}};const d=D.find(x=>x.id===v);if(!d.tr.includes(S.plan.q.tr))S.plan.q.tr=d.tr[0];modal(planM())},
+openS(e,v){const s=S.sav.find(x=>x.id==v);S.plan=JSON.parse(JSON.stringify(s));modal(planM())},
+save(e,v){S.plan={did:v,q:JSON.parse(JSON.stringify(S.q)),dep:S.prof.dep,date:'',ov:{}};A.savePlan()},
+savePlan(){const p=JSON.parse(JSON.stringify(S.plan)),i=S.sav.findIndex(x=>x.did===p.did);if(i>=0){S.sav[i]={...S.sav[i],...p,id:S.sav[i].id};toast('Updated in My Escapes')}else{S.sav.push({...p,id:Date.now(),fav:false,done:false});toast('Saved to My Escapes')}saveS();draw()},
+close(){modal('')},bg(e,v,ev){if(ev.target===e)modal('')},etab(e,v){S.tab=v;draw()},fav(e,v){const s=S.sav.find(x=>x.id==v);s.fav=!s.fav;saveS();draw()},done(e,v){const s=S.sav.find(x=>x.id==v);s.done=!s.done;saveS();draw()},
+rmS(e,v){ask('Remove this saved escape?',()=>{S.sav=S.sav.filter(x=>x.id!=v);saveS();modal('');draw();toast('Removed')})},yes(){S.cb&&S.cb()},
+snap(){S.mfm={title:'',dest:'',date:new Date().toISOString().slice(0,10),cap:'',mood:'',trip:'',tags:[],img:'',err:''};modal(memM())},
+rt(e,v){S.mfm.tags.splice(v,1);modal(memM())},
+em(e,v){const m=S.mems.find(x=>x.id==v);S.mfm={...m,tags:[...m.tags],edit:1,err:''};modal(memM())},vm(e,v){modal(viewM(S.mems.find(x=>x.id==v)))},
+dm(e,v){ask('Delete this memory? This cannot be undone.',async()=>{try{await idb('readwrite',s=>s.delete(+v))}catch(x){}S.mems=S.mems.filter(m=>m.id!=v);modal('');draw();toast('Memory deleted')})},
+async saveMem(){const f=S.mfm;if(!f.img)f.err='Add a photo first.';else if(!f.title.trim())f.err='Give the memory a title.';else if(!f.date)f.err='Choose the trip date.';else f.err='';if(f.err){modal(memM());return}
+ const m={id:f.id||Date.now(),img:f.img,title:f.title.trim(),dest:f.dest,date:f.date,cap:f.cap,mood:f.mood,trip:f.trip,tags:f.tags};try{await idb('readwrite',s=>s.put(m))}catch(x){idbOk=false;toast('Saved for this session only: browser storage is unavailable')}
+ S.mems=S.mems.filter(x=>x.id!==m.id).concat(m);modal('');draw();if(idbOk)toast('Memory saved')},
+wipe(){ask('Delete all saved escapes and memories on this device?',async()=>{S.sav=[];saveS();try{await idb('readwrite',s=>s.clear())}catch(x){}S.mems=[];modal('');draw();toast('Everything deleted')})}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&A[el.dataset.a])A[el.dataset.a](el,el.dataset.v,e)});
+document.addEventListener('keydown',e=>{if(e.target.dataset?.m==='tag'&&(e.key==='Enter'||e.key===',')){e.preventDefault();const v=e.target.value.trim();if(v&&!S.mfm.tags.includes(v)){S.mfm.tags.push(v);modal(memM());$('#tg').focus()}}});
+document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
+ if(d.i){const k=d.i,v=t.value;if(k==='mil'){S.q.mil[S.q.tr==='rent'?'rent':S.q.tr]=+v}else if(['bud','grp','tmc','fuel'].includes(k))S.q[k]=+v;else S.q[k]=v;if(S.res&&!S.load&&k!=='mq'&&k!=='mf'&&k!=='ms'&&S.page==='d'){}if(k==='mq')S.mq=v;if(k==='mf')S.mf=v;if(k==='ms')S.ms=v;draw()}
+ else if(d.p){S.prof[d.p]=['bud','grp','fuel'].includes(d.p)?+t.value:t.value;LS.s('ee_p',S.prof);if(d.p==='bud')S.q.bud=S.prof.bud;if(d.p==='grp')S.q.grp=S.prof.grp;if(d.p==='start')S.q.start=S.prof.start;if(d.p==='tr')S.q.tr=S.prof.tr;if(d.p==='fuel')S.q.fuel=S.prof.fuel;toast('Preferences saved')}
+ else if(d.pl){const p=S.plan,k=d.pl;if(k==='grp')p.q.grp=Math.max(1,+t.value);else if(k==='tr')p.q.tr=t.value;else p[k]=t.value;modal(planM())}
+ else if(d.ov){S.plan.ov[d.ov]=Math.max(0,+t.value||0);modal(planM())}
+ else if(d.m){if(d.m!=='tag')S.mfm[d.m]=t.value}
+ else if(d.f&&t.files[0]){try{S.mfm.img=await shrink(t.files[0]);S.mfm.err=''}catch(x){S.mfm.err='That file could not be read as an image.'}modal(memM())}});
+draw();
+</script></body></html>
